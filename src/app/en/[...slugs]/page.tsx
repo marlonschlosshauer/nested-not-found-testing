@@ -1,5 +1,11 @@
-import { isValidPage, normalizeSlugs } from "@/lib/pages";
+import { getPages, isValidPage, normalizeSlugs } from "@/lib/pages";
 import { notFound } from "next/navigation";
+
+export const generateStaticParams = () => {
+  return getPages("en").map((path) => ({
+    slugs: path.split("/").filter(Boolean),
+  }));
+};
 
 export interface SlugsDeProps {
   params: Promise<{ slugs: string | string[] }>;
